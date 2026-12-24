@@ -1,0 +1,22 @@
+name = "mir_corridors"
+version = "1.0.0"
+description = "Machine-checked Lean 4.36.0 exact minimal L-corridor and pre-peak S-corridor widths for bounded-curvature rectangular mobile robots"
+license = "MIT"
+keywords = ["math", "lean4", "robotics", "motion-planning", "dubins", "corridor", "formal-verification"]
+defaultTargets = ["MiRCorridor", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MiRCorridor"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

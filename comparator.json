@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MiRCorridors.lturn_isLeast",
+    "MiRCorridors.reverse_winding",
+    "MiRCorridors.cStar_lt_reverse",
+    "MiRCorridors.STurnAll.window",
+    "MiRCorridors.sturn_impossible_all",
+    "MiRCorridors.sturn_isLeast_all",
+    "MiRCorridors.strict_penalty",
+    "MiRCorridors.mir_lturn_certified_brackets",
+    "MiRCorridors.sjog_mir250_R1000_D1700_all",
+    "MiRCorridors.sjog_mir600_mir1350_R1500_D2400_all",
+    "MiRCorridors.sturn_isLeast_all_instance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

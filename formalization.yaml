@@ -1,0 +1,471 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "MiRCorridor: Machine-Checked Minimal L- and S-Corridor Widths for Bounded-Curvature Rectangular Mobile Robots in Lean 4"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg establishing eleven machine-checked theorems on exact minimal
+    corridor widths for a closed l x w centered rectangular body executing
+    planar unit-speed forward motion with 1/R-Lipschitz clockwise heading
+    (allowing lines and circular arcs to join without C^2 curvature smoothing)
+    and zero wall clearance. Within this idealized bare-body geometric model:
+    (1) lturn_isLeast proves that for l, w > 0, R >= w/2, R >= (l - w)/2, and
+    c* <= (l + w)/sqrt(2), the exact least feasible equal-width L-corridor
+    width over all forward traversals starting at heading 0 and ending at
+    pi/2 + 2*pi*k (arbitrary integer winding k) is c*(l, w, R) = rho - (R - w/2)/sqrt(2),
+    where rho = sqrt((R + w/2)^2 + (l/2)^2), attained by a single quarter-circle
+    arc with straight legs; (2)-(3) reverse_winding and cStar_lt_reverse prove
+    that any forward motion turning from heading >= 0 to <= -pi/2 inside the
+    L-corridor requires width >= R + (l + w)/2, which strictly exceeds c*
+    whenever R >= w/2; (4) STurnAll.window eliminates any intermediate heading
+    window assumption in an S-corridor whenever c < windowWidth(l, w, R),
+    forcing all headings strictly inside (-pi/4, 3*pi/4) and zero net winding;
+    (5)-(7) sturn_impossible_all, sturn_isLeast_all, and strict_penalty prove
+    an exact turning-circle tangency minimum width for an equal-width
+    S-corridor with centreline jog D over all unrestricted forward traversals
+    (start heading 0, end heading 2*pi*k) in the pre-peak interaction regime
+    satisfying the theorem's 16 explicit hypotheses, including the tangency equation hcirc
+    (with r + l/2 <= D < 2*rho - c, htop, hc, hsq, and c < windowWidth), and prove that this width strictly exceeds c*
+    whenever R > w/2 and alpha in (pi/4, pi/2]; (8)-(10) mir_lturn_certified_brackets,
+    sjog_mir250_R1000_D1700_all, and sjog_mir600_mir1350_R1500_D2400_all
+    certify rational L-corridor brackets (7 instances) and strict S-corridor
+    interaction penalties (> 51.4 mm at R = 1000 mm, D = 1700 mm for the
+    800 x 580 mm MiR250 footprint; > 60.6 mm at R = 1500 mm, D = 2400 mm for
+    the 1350 x 910 mm MiR600/MiR1350 footprint) over all unrestricted forward
+    paths; and (11) sturn_isLeast_all_instance exhibits a concrete non-vacuity
+    witness (c in (899.95, 899.97) mm, D in (1696, 1698) mm) satisfying all
+    hypotheses of sturn_isLeast_all and strict_penalty simultaneously.
+    Turning radius R is a model parameter, not a manufacturer specification;
+    MiR robots can pivot in place, and bare-body minima are not operating or
+    safety guidance. No mathematical priority claim is made on c* or general
+    corridor optimality because Hogan's August 1997 PhD dissertation
+    (hdl:1853/16716) and three 1988 paywalled papers remain unread. Zero sorry
+    in Solution, zero native_decide, zero Float, and standard axioms only
+    [propext, Quot.sound, Classical.choice].
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "cs.RO"
+    - "math.OC"
+    - "cs.LO"
+  msc2020:
+    - "68V20"
+    - "70E60"
+    - "49K15"
+    - "52A40"
+
+sources:
+  - title: "Minimum Aisle Width Path Planning for AGVs"
+    authors:
+      - "Patrick A. Hogan"
+      - "Wayne J. Book"
+    id: "http://hdl.handle.net/1853/39333"
+    type: "paper"
+    location: "IASTED International Conference / Georgia Tech SMARTech (May 1997), 12 pp.; PDF SHA-256 69dc723bf0e12ab655e5060e1f8c465e34f3fe2a25d8ee60bee46a08b516f129"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Read in full via OCR text. Closest readable prior work: formulates the
+      equal-width L-corridor minimum-width problem for rectangular AGVs (without
+      an explicit global curvature bound in the general model, though its worked
+      L-corner example requires the instantaneous centre of rotation outside the
+      vehicle body, closely related to R >= w/2), names straight-line-and-circular-arc
+      (SLCA) paths without presenting their formula, identifies the pi/4 critical
+      inner-corner orientation (pp. 9-10) used in our L-turn lower bound, notes
+      that a formal proof of global minimality had not been completely developed,
+      and lists closed forms, global-minimum proofs, and successive turns as
+      ongoing/future work (pp. 11-12).
+  - title: "Minimum Aisle Width Path Planning for Nonholonomic Mobile Robots in Industrial Environments"
+    authors:
+      - "Patrick A. Hogan"
+    id: "http://hdl.handle.net/1853/16716"
+    type: "thesis"
+    location: "PhD Dissertation, Georgia Institute of Technology (August 1997); restricted to authorized Georgia Tech users"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      UNREAD (access-restricted). Listed transparently because Hogan and Book
+      (May 1997) omit SLCA paths for brevity and point to ongoing thesis work;
+      this dissertation may contain the c* closed-form formula itself or related
+      L-/S-corridor results. Consequently, NO mathematical priority claim is
+      made on c* or on general corridor optimality.
+  - title: "Motion planning for an autonomous vehicle"
+    authors:
+      - "Gordon Wilfong"
+    id: "doi:10.1109/ROBOT.1988.12106"
+    type: "paper"
+    location: "Proc. IEEE ICRA 1988, pp. 529-533"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      UNREAD (paywalled); summarized via Hogan and Book (May 1997), ref. [8],
+      as direct prior art analyzing the region swept by a rectangular vehicle on
+      a circular-arc turn and collision-free turning radii.
+  - title: "Motion planning for a mobile robot with a kinematic constraint"
+    authors:
+      - "Pierre Tournassoud"
+      - "Olivier Jehl"
+    id: "doi:10.1109/ROBOT.1988.12324"
+    type: "paper"
+    location: "Proc. IEEE ICRA 1988, pp. 1785-1790"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      UNREAD (paywalled); abstract excerpt and Hogan and Book (May 1997) summary
+      describe an earlier optimality criterion via a canonical outer-wall
+      contact trajectory for reversal-free motion under one kinematic constraint.
+  - title: "On the maneuvering of vehicles"
+    authors:
+      - "J. C. Alexander"
+      - "J. H. Maddocks"
+    id: "doi:10.1137/0148003"
+    type: "paper"
+    location: "SIAM J. Appl. Math. 48(1), 1988, pp. 38-51"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      UNREAD (paywalled); cited via Hogan and Book (May 1997) regarding equal-width
+      lanes and mid-length fixed axle optimality for zero-width vehicles.
+  - title: "Mobile Industrial Robots Technical Specifications: MiR250, MiR600, and MiR1350"
+    authors:
+      - "Mobile Industrial Robots A/S"
+    id: "https://mobile-industrial-robots.com/products/robots/mir250/specifications"
+    type: "other"
+    location: "Official product specification pages and 2023/2025 specification datasheets for MiR250 (800 x 580 mm), MiR600 (1350 x 910 mm), and MiR1350 (1350 x 910 mm)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the two nominal bare-body rectangular footprints (800 x 580 mm
+      and 1350 x 910 mm; MiR600 and MiR1350 are geometrically identical). No
+      turning radius is taken from MiR datasheets; R is strictly a free model
+      parameter, and MiR differential-drive robots can pivot in place (R = 0).
+  - title: "Machine-Checked Minimal L- and S-Corridor Widths for Bounded-Curvature Rectangular Mobile Robots in Lean 4"
+    authors:
+      - "Anders Houlberg"
+    id: "https://github.com/joangorting/ainders-mir-corridors-lean4"
+    type: "other"
+    location: "Companion technical manuscript (mir_corridors_lean4.pdf) distributed in Release v1.0.0"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Companion exposition documenting this self-contained Lean 4.36.0
+      formalization of L-corridor minimality, reverse-winding exclusion,
+      S-corridor heading-window elimination, exact pre-peak S-corridor
+      interaction minimality, strict interaction penalties, MiR footprint
+      brackets, and non-vacuity. Not marked original-proof because unread prior
+      art (especially Hogan Aug 1997, hdl:1853/16716) may contain c* or related
+      corridor formulas; broader mathematical novelty beyond the cited readable
+      sources is unestablished.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-23-000075"
+    relationship: "independent"
+    note: >-
+      Earlier companion release by the same author
+      (https://github.com/joangorting/ainders-sound-ciris-ur5e-palomar,
+      Zenodo doi:10.5281/zenodo.25553645, commit 3bdd461e444e9a918fa8bdf97b84681972aa9d49),
+      whose unexported auxiliary module SoundCIRIS/MiR.lean proves
+      mir_bounded_curvature_corridor_proof bounding sideways drift of a disk in
+      a straight aisle. The present work treats rectangular bodies in L- and
+      S-corridors and is independent.
+  - id: "https://github.com/google-deepmind/formal-papers-2023"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 formalization of Dubins arcs for a point pursuer
+      (arXiv:2310.17856), without rectangular body footprints or corridor bounds.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        AI-agent-assisted authoring of the 12 Lean 4.36.0 library modules under
+        MiRCorridor/, followed by same-model read-only self-review (two rounds
+        on the library and one packaging sanity pass; same model family as
+        authoring, not an independent cross-family review).
+    - method: "agent"
+      framework: "Antigravity CLI"
+      models:
+        - "gemini-3-pro (Antigravity CLI session)"
+      tool_setup: >-
+        Packaging of Challenge.lean, Solution.lean, comparator.json,
+        formalization.yaml, companion Tectonic manuscript, and multi-kernel
+        verification orchestration (lake, leanchecker --fresh, leanexport,
+        nanoda_bin, con-ron --verified, and Lake Comparator).
+    - method: "agent"
+      framework: "OpenAI Codex CLI"
+      models:
+        - "gpt-6.3 (xhigh read-only blind audit)"
+      tool_setup: >-
+        Independent cross-family read-only pre-submission blind hostile sign-off
+        on the frozen 12-module MiRCorridor library (0 blockers, 0 major
+        findings; 7 independent Lean cross-checks, bit-identical leanexport
+        reproduction, con-ron --verified, leanchecker, and 18/18 negative tamper
+        controls).
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg, Ainders Math Lab,
+    Copenhagen (ORCID: 0009-0001-5943-3957; author oversight is not independent
+    external human peer review). All 14 committed Lean source files use Lean
+    4.36.0 module headers with zero sorry in Solution, zero native_decide, zero
+    Float, and standard axioms only [propext, Quot.sound, Classical.choice].
+
+status:
+  scope: >-
+    Proves all eleven theorems stated in Challenge.lean over R for a closed
+    l x w centered rectangle moving forward at unit speed with 1/R-Lipschitz
+    clockwise heading and zero wall clearance: exact L-corridor minimality
+    (lturn_isLeast), reverse-winding lower bound and strict separation
+    (reverse_winding, cStar_lt_reverse), S-corridor heading-window elimination
+    (STurnAll.window), S-corridor turning-circle interaction lower bound, exact
+    pre-peak minimality, and strict penalty over all unrestricted forward paths
+    (sturn_impossible_all, sturn_isLeast_all, strict_penalty), seven certified
+    rational L-corridor brackets for the MiR250 and MiR600/MiR1350 footprints
+    (mir_lturn_certified_brackets), two certified S-corridor interaction penalty
+    brackets exceeding 51.4 mm and 60.6 mm (sjog_mir250_R1000_D1700_all,
+    sjog_mir600_mir1350_R1500_D2400_all), and a concrete non-vacuity witness
+    (sturn_isLeast_all_instance). The only sorry placeholders are the eleven
+    theorem bodies in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "MiRCorridors.lturn_isLeast"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.reverse_winding"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.cStar_lt_reverse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.STurnAll.window"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_impossible_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_isLeast_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.strict_penalty"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.mir_lturn_certified_brackets"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sjog_mir250_R1000_D1700_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sjog_mir600_mir1350_R1500_D2400_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_isLeast_all_instance"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+verification:
+  lean_version: "4.36.0"
+  mathlib_rev: "v4.36.0"
+  comparator_used: true
+  external_kernels:
+    - "leanchecker"
+    - "nanoda_bin"
+    - "con-ron"
+  main_results:
+    - declaration: "MiRCorridors.lturn_isLeast"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.reverse_winding"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.cStar_lt_reverse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.STurnAll.window"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_impossible_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_isLeast_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.strict_penalty"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.mir_lturn_certified_brackets"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sjog_mir250_R1000_D1700_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sjog_mir600_mir1350_R1500_D2400_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "MiRCorridors.sturn_isLeast_all_instance"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    (1) Model idealizations and boundary conditions: The formalization models a
+    closed l x w centered rectangle moving forward at unit speed with
+    1/R-Lipschitz clockwise heading (so straight segments and circular arcs join
+    without C^2 curvature smoothing), zero wall clearance (boundary contact is
+    permitted), exact start heading theta(a) = 0 in LTurn and STurnAll (start
+    headings other than 0 are not covered by LTurn or STurnAll, though the
+    internal lower-bound core lturn_core assumes only theta(a) <= 0), and
+    arbitrary integer final winding (pi/2 + 2*pi*k for LTurn; 2*pi*k for
+    STurnAll). Turning radius R is strictly a model parameter and not a MiR
+    manufacturer specification; differential-drive MiR250/MiR600/MiR1350 robots
+    can pivot in place (R = 0), so R > 0 models smooth continuous driving
+    without stopping. Bare-body geometric minima are not operating, safety, or
+    ISO 3691-4 guidance.
+    (2) S-corridor regime and coverage boundaries: Exact minimality
+    (sturn_isLeast_all) applies only when all 16 explicit geometric hypotheses
+    (hw through hwin, including htop and the tangency equation hcirc) hold
+    simultaneously in the pre-peak interaction regime r + l/2 <= D < 2*rho - c
+    (with r = R - w/2). It does NOT cover every jog in that range or every jog
+    exhibiting a penalty. Floating-point boundary scans (not Lean proofs) show:
+    (a) even within r + l/2 <= D < 2*rho - c, no alpha in [pi/4, pi/2] solves
+    the tangency equation on D in [710, 1085.08) mm (MiR250, R = 600 mm),
+    [1220, 1782.92) mm (MiR600/1350, R = 1000 mm), and [1720, 1748.98) mm
+    (MiR600/1350, R = 1500 mm), so sturn_isLeast_all gives no minimum there;
+    (b) for MiR250 at R = 1000 mm, hD omits D in [1099.2, 1110) mm (where Lean
+    gives the lower bound only); (c) for MiR250 from about R = 1384.3 mm
+    upward, the hD and hc intervals cease to overlap before the peak (hc fails
+    across the whole pre-peak window from about R = 1489.8 mm), so
+    sturn_isLeast_all yields no exact minimum there; (d) at the peak equality
+    D = 2*rho - c, SUpper.lean proves two-arc feasibility under its remaining
+    hypotheses whereas sturn_isLeast_all requires strict positivity hWy
+    (0 < c - D + 2*r*cos alpha); and (e) beyond the peak (D > 2*rho - c) and
+    for sufficiently short jogs (where required widths can drop below c*), no
+    exact minimum is proved in Lean.
+    (3) Unread prior art and scope of novelty: Hogan's August 1997 PhD
+    dissertation (hdl:1853/16716, restricted access) and three 1988 paywalled
+    papers (Wilfong, Tournassoud-Jehl, Alexander-Maddocks) were not read. No
+    mathematical priority claim is made on the c* formula or general optimality,
+    and broader literature novelty beyond the readable cited works (Hogan and
+    Book, May 1997, hdl:1853/39333) is unestablished. The verified contribution
+    is a self-contained, multi-kernel-checked Lean 4.36.0 formalization of all
+    eleven exported theorems.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 via Claude Code (same-model read-only self-review on the 12-module MiRCorridor library and packaging artifacts; NOT independent of authoring and NOT external human peer review)"
+    - "gpt-6.3 (xhigh) via OpenAI Codex CLI (independent cross-family read-only pre-submission blind hostile sign-off on the frozen 12-module MiRCorridor library, 0 blockers and 0 major findings; NOT external human peer review)"
+  notes: >-
+    No external human peer review was completed prior to submission. Anders
+    Houlberg directed the project, reviewed theorem statements, prior-art
+    disclosures, scope boundaries, and release artifacts, and approved
+    publication. All 12 library files (MiRCorridor.lean and MiRCorridor/*.lean)
+    are 100% SHA-256 byte-identical to the cross-family signed-off baseline,
+    verified across Lean 4.36.0 (lake --wfail build Solution), leanchecker
+    --fresh -v Solution, leanexport + nanoda_bin + con-ron --verified --jobs=2,
+    and local Lake Comparator. Palomar's own Linux x86_64 bwrap mechanical
+    verification and automated editorial review run prior to registration and
+    are separate from pre-submission review.
+
+alignment:
+  namespace: "MiRCorridors"
+  statements:
+    - source: "Theorem 1 (Exact L-corridor minimal width): for l, w > 0, R >= w/2, R >= (l-w)/2, c* <= (l+w)/sqrt(2), IsLeast {c | LFeasible l w R c} (cStar l w R) over all forward 1/R-Lipschitz traversals with arbitrary integer end winding"
+      lean: "MiRCorridors.lturn_isLeast"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Reverse-winding lower bound): any forward 1/R-Lipschitz path in LRegion c turning from heading >= 0 to <= -pi/2 requires c >= R + (l + w)/2"
+      lean: "MiRCorridors.reverse_winding"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Strict reverse-winding separation): for l, w > 0 and R >= w/2, cStar l w R < R + (l + w)/2"
+      lean: "MiRCorridors.cStar_lt_reverse"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (S-corridor heading-window elimination): for l, w >= 0, R > 0, and c < windowWidth l w R, every unrestricted STurnAll traversal stays strictly in (-pi/4, 3*pi/4) and finishes at heading 0"
+      lean: "MiRCorridors.STurnAll.window"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (S-corridor interaction lower bound over all forward traversals): under the explicit geometric side conditions and strict circle-overlap inequality hcirc, no STurnAll traversal exists"
+      lean: "MiRCorridors.sturn_impossible_all"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Exact S-corridor minimal width in the pre-peak interaction regime): under the 16 explicit geometric hypotheses, including the circle-tangency equation hcirc, IsLeast {c | SFeasibleAll l w R c D} c"
+      lean: "MiRCorridors.sturn_isLeast_all"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7 (Strict interaction penalty): for R > w/2 and pi/4 < alpha <= pi/2, rho - c = (R - w/2) cos alpha implies cStar l w R < c"
+      lean: "MiRCorridors.strict_penalty"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (Certified rational L-corridor brackets for MiR250 and MiR600/MiR1350 bare-body footprints): seven certified IsLeast and rational interval brackets for 800 x 580 mm (R = 290, 600, 1000 mm) and 1350 x 910 mm (R = 455, 600, 1000, 1500 mm)"
+      lean: "MiRCorridors.mir_lturn_certified_brackets"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9 (Certified MiR250 S-corridor interaction penalty over all forward paths): at 800 x 580 mm, R = 1000 mm, D = 1700 mm, impossible for c <= 900.01 mm, feasible at 900.03 mm, L-turn c* < 848.55 mm (> 51.4 mm penalty)"
+      lean: "MiRCorridors.sjog_mir250_R1000_D1700_all"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 10 (Certified MiR600/MiR1350 S-corridor interaction penalty over all forward paths): at 1350 x 910 mm, R = 1500 mm, D = 2400 mm, impossible for c <= 1389.97 mm, feasible at 1389.99 mm, L-turn c* < 1329.33 mm (> 60.6 mm penalty)"
+      lean: "MiRCorridors.sjog_mir600_mir1350_R1500_D2400_all"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 11 (Non-vacuity witness for sturn_isLeast_all and strict_penalty): for 800 x 580 mm at R = 1000 mm, there exist c in (899.95, 899.97) mm and D in (1696, 1698) mm with c* < c and IsLeast {c | SFeasibleAll 800 580 1000 c D} c"
+      lean: "MiRCorridors.sturn_isLeast_all_instance"
+      module: "Solution"
+      status: "proved"
